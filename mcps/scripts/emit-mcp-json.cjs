@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Emit a Cursor-style .cursor/mcp.json body from canonical fragments in mcps/servers/.
+ * Emit an mcpServers JSON body (for .cursor/mcp.json or .mcp.json) from fragments in mcps/servers/.
  *
  * Usage:
  *   node mcps/scripts/emit-mcp-json.cjs --list
@@ -124,7 +124,7 @@ if (argv.length === 0 || argv.includes("-h") || argv.includes("--help")) {
        node emit-mcp-json.cjs --merge <path/to/.cursor/mcp.json> <server-id> [...]
        node emit-mcp-json.cjs --list
 
-Emits {"mcpServers":{...}} for Cursor project file .cursor/mcp.json
+Emits {"mcpServers":{...}} for a project file (.cursor/mcp.json or .mcp.json)
 Server definitions: ${serversDir}
 Loads optional ${mcpsEnvPath} for \${VAR} substitution in server JSON strings.`);
   process.exit(argv.length === 0 ? 1 : 0);

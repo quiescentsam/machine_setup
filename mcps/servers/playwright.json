@@ -1,0 +1,5 @@
+{
+  "_serverKey": "playwright",
+  "command": "npx",
+  "args": ["-y", "@playwright/mcp@latest"]
+}

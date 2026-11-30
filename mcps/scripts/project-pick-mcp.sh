@@ -2,10 +2,13 @@
 # Add or update an MCP server in the current (or chosen) project using definitions
 # from this skills repo. Run from any project root, or pass -C <dir>.
 #
+# Writes to Cursor (<project>/.cursor/mcp.json), Claude Code (<project>/.mcp.json), or both.
+#
 # Usage:
 #   /path/to/skills/mcps/scripts/project-pick-mcp.sh
-#   /path/to/skills/mcps/scripts/project-pick-mcp.sh chrome-devtools
-#   /path/to/skills/mcps/scripts/project-pick-mcp.sh -C ~/code/my-app chrome-devtools
+#   /path/to/skills/mcps/scripts/project-pick-mcp.sh playwright
+#   /path/to/skills/mcps/scripts/project-pick-mcp.sh -t claude playwright
+#   /path/to/skills/mcps/scripts/project-pick-mcp.sh -t both -C ~/code/my-app playwright
 #
 # Optional: SKILLS_ROOT overrides the skills repo location (default: derived from this script).
 #
@@ -22,14 +25,17 @@ SKILLS_ROOT="${SKILLS_ROOT:-$DEFAULT_SKILLS_ROOT}"
 EMIT="$SKILLS_ROOT/mcps/scripts/emit-mcp-json.cjs"
 
 usage() {
-  sed -n '1,12p' "$SCRIPT_PATH" | tail -n +2
+  sed -n '1,14p' "$SCRIPT_PATH" | tail -n +2
   echo "Options:"
-  echo "  -C DIR   project root (default: git toplevel or cwd)"
-  echo "  -h       help"
+  echo "  -C DIR          project root (default: git toplevel or cwd)"
+  echo "  -t TARGET       where to write: claude (.mcp.json), cursor (.cursor/mcp.json), or both"
+  echo "                  (default: asked when run interactively, otherwise claude)"
+  echo "  -h              help"
   echo "Env: SKILLS_ROOT — path to this skills repo if the script was moved."
 }
 
 PROJECT_ROOT=""
+TARGET=""
 POSITIONAL=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -39,6 +45,14 @@ while [[ $# -gt 0 ]]; do
       ;;
     -C)
       PROJECT_ROOT="${2:?-C requires a directory}"
+      shift 2
+      ;;
+    -t|--target)
+      TARGET="${2:?-t requires cursor, claude, or both}"
+      case "$TARGET" in
+        cursor|claude|both) ;;
+        *) echo "error: -t must be cursor, claude, or both (got '$TARGET')" >&2; exit 1 ;;
+      esac
       shift 2
       ;;
     *)
@@ -63,7 +77,8 @@ if [[ -z "$PROJECT_ROOT" ]]; then
 fi
 
 PROJECT_ROOT="$(cd "$PROJECT_ROOT" && pwd)"
-OUT="$PROJECT_ROOT/.cursor/mcp.json"
+CURSOR_OUT="$PROJECT_ROOT/.cursor/mcp.json"
+CLAUDE_OUT="$PROJECT_ROOT/.mcp.json"
 
 pick_interactive() {
   # Writes chosen server id into CHOSEN_MCP (no stdout) so nothing from select/readline
@@ -84,7 +99,6 @@ pick_interactive() {
   fi
 
   echo "Project: $PROJECT_ROOT" >&2
-  echo "Output:  $OUT" >&2
   echo >&2
   PS3="MCP server (number): "
   select choice in "${servers[@]}" "Quit"; do
@@ -104,6 +118,23 @@ pick_interactive() {
   done
 }
 
+pick_target() {
+  # Writes chosen target into TARGET.
+  PS3="Write to (number): "
+  select choice in "claude  (.mcp.json)" "cursor  (.cursor/mcp.json)" "both" "Quit"; do
+    case "$choice" in
+      claude*) TARGET="claude"; return 0 ;;
+      cursor*) TARGET="cursor"; return 0 ;;
+      both) TARGET="both"; return 0 ;;
+      Quit|"")
+        echo "Aborted." >&2
+        exit 0
+        ;;
+      *) echo "Invalid choice." >&2 ;;
+    esac
+  done
+}
+
 SERVER_ID=""
 if [[ ${#POSITIONAL[@]} -gt 0 ]]; then
   SERVER_ID="${POSITIONAL[0]}"
@@ -117,22 +148,35 @@ else
   SERVER_ID="$CHOSEN_MCP"
 fi
 
-mkdir -p "$PROJECT_ROOT/.cursor"
-
-MERGE_ARGS=()
-if [[ -f "$OUT" ]]; then
-  MERGE_ARGS=(--merge "$OUT")
-  echo "Merging into existing $OUT"
-else
-  echo "Creating $OUT"
+if [[ -z "$TARGET" ]]; then
+  if [[ -t 0 ]]; then
+    pick_target
+  else
+    TARGET="claude"
+  fi
 fi
 
-TMP="${OUT}.tmp.$$"
-if [[ ${#MERGE_ARGS[@]} -gt 0 ]]; then
-  node "$EMIT" "${MERGE_ARGS[@]}" "$SERVER_ID" >"$TMP"
-else
-  node "$EMIT" "$SERVER_ID" >"$TMP"
-fi
-mv "$TMP" "$OUT"
+write_mcp_file() {
+  local out="$1"
+  local tmp="${out}.tmp.$$"
+  mkdir -p "$(dirname "$out")"
+  if [[ -f "$out" ]]; then
+    echo "Merging into existing $out"
+    node "$EMIT" --merge "$out" "$SERVER_ID" >"$tmp"
+  else
+    echo "Creating $out"
+    node "$EMIT" "$SERVER_ID" >"$tmp"
+  fi
+  mv "$tmp" "$out"
+}
 
-echo "Wrote MCP server '$SERVER_ID' for this project. Reload MCP in Cursor if needed."
+case "$TARGET" in
+  cursor) write_mcp_file "$CURSOR_OUT" ;;
+  claude) write_mcp_file "$CLAUDE_OUT" ;;
+  both)
+    write_mcp_file "$CURSOR_OUT"
+    write_mcp_file "$CLAUDE_OUT"
+    ;;
+esac
+
+echo "Wrote MCP server '$SERVER_ID' to: $TARGET. Reload MCP in Cursor / restart Claude Code if needed."
