@@ -31,3 +31,13 @@ bash /path/to/skills/mcps/scripts/project-pick-mcp.sh -C ~/code/app -t both play
 | `both` | both files | both |
 
 If the file already exists, the picker merges the new server and keeps the others. Reload Cursor or restart Claude Code afterward.
+
+## To try
+
+### agent-reach
+
+Gives your AI agent access to read and search Twitter/X, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu and more through one CLI, with no API fees.
+
+- Install: `uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip` then `agent-reach setup`
+- Docs: https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md
+- GitHub: https://github.com/Panniantong/Agent-Reach

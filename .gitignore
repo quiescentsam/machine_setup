@@ -9,3 +9,4 @@ security/secrets/.bao-init.json
 gateways/agentgateway/LLM/.env
 gateways/agentgateway/data/
 gateways/agentgateway/bin/
+.codex/*
