@@ -5,7 +5,7 @@
 | Directory | Docs |
 |-----------|------|
 | [mcps/](mcps/) | [MCPS.md](mcps/MCPS.md) |
-| [skills/](skills/) | [SKILLS.md](skills/SKILLS.md) |
+| [skills/](skills/) | [README.md](skills/README.md) |
 | [tools/](tools/) | [TOOLS.md](tools/TOOLS.md) |
 
 ## Models and gateways
@@ -14,6 +14,12 @@
 |-----------|------|
 | [local_models/](local_models/) | [README.md](local_models/README.md) |
 | [gateways/agentgateway/](gateways/agentgateway/) | [README.md](gateways/agentgateway/README.md) |
+
+## Laptop
+
+| Directory | Docs |
+|-----------|------|
+| [laptop_setup/](laptop_setup/) | [README.md](laptop_setup/README.md) |
 
 ## Infrastructure
 

@@ -49,7 +49,7 @@ Data is persisted in the `redis_redis-data` Docker volume.
 
 ### Connect with Redis Insight
 
-[Redis Insight](https://redis.io/insight/) is a desktop GUI for browsing keys, running commands, and inspecting memory. Install it on macOS with Homebrew (see [`laptop/mac_setup.sh`](../laptop/mac_setup.sh)):
+[Redis Insight](https://redis.io/insight/) is a desktop GUI for browsing keys, running commands, and inspecting memory. Install it on macOS with Homebrew (see [`laptop_setup/apps/install-redis-insight.sh`](../laptop_setup/apps/install-redis-insight.sh)):
 
 ```bash
 brew install --cask redis-insight
