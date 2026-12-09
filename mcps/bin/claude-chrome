@@ -1,0 +1,28 @@
+#!/bin/bash
+# Launch (once) a dedicated debug Chrome, then connect chrome-devtools-mcp to it.
+# First MCP session starts Chrome; later/parallel sessions just attach. Chrome
+# stays open after Claude quits. See mcps/servers/chrome-devtools.json.
+set -euo pipefail
+
+PORT=9222
+PROFILE="$HOME/.chrome-devtools"   # dedicated profile (NOT your normal one)
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+# MCP clients often pass a minimal PATH; make sure npx/node resolve.
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+up() { curl -fs "http://127.0.0.1:$PORT/json/version" >/dev/null 2>&1; }
+
+if ! up; then
+  nohup "$CHROME" \
+    --user-data-dir="$PROFILE" \
+    --remote-debugging-port="$PORT" \
+    --no-first-run --no-default-browser-check \
+    >/dev/null 2>&1 &
+  for _ in $(seq 20); do
+    if up; then break; fi
+    sleep 0.5
+  done
+fi
+
+exec npx -y chrome-devtools-mcp@latest --browserUrl="http://127.0.0.1:$PORT"

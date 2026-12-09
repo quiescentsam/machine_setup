@@ -5,10 +5,11 @@
 # Writes to Cursor (<project>/.cursor/mcp.json), Claude Code (<project>/.mcp.json), or both.
 #
 # Usage:
-#   /path/to/skills/mcps/scripts/project-pick-mcp.sh
-#   /path/to/skills/mcps/scripts/project-pick-mcp.sh playwright
-#   /path/to/skills/mcps/scripts/project-pick-mcp.sh -t claude playwright
-#   /path/to/skills/mcps/scripts/project-pick-mcp.sh -t both -C ~/code/my-app playwright
+#   /path/to/machine_setup/mcps/scripts/project-pick-mcp.sh
+#   /path/to/machine_setup/mcps/scripts/project-pick-mcp.sh playwright
+#   /path/to/machine_setup/mcps/scripts/project-pick-mcp.sh -t claude playwright
+#   /path/to/machine_setup/mcps/scripts/project-pick-mcp.sh -t both -C ~/code/my-app playwright
+#   /path/to/machine_setup/mcps/scripts/project-pick-mcp.sh -r playwright
 #
 # Optional: SKILLS_ROOT overrides the skills repo location (default: derived from this script).
 #
@@ -29,19 +30,25 @@ usage() {
   echo "Options:"
   echo "  -C DIR          project root (default: git toplevel or cwd)"
   echo "  -t TARGET       where to write: claude (.mcp.json), cursor (.cursor/mcp.json), or both"
-  echo "                  (default: asked when run interactively, otherwise claude)"
+  echo "                  (default: claude)"
+  echo "  -r              remove the server from the target file instead of adding it"
   echo "  -h              help"
   echo "Env: SKILLS_ROOT — path to this skills repo if the script was moved."
 }
 
 PROJECT_ROOT=""
 TARGET=""
+REMOVE=""
 POSITIONAL=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     -h|--help)
       usage
       exit 0
+      ;;
+    -r|--remove)
+      REMOVE=1
+      shift
       ;;
     -C)
       PROJECT_ROOT="${2:?-C requires a directory}"
@@ -118,23 +125,6 @@ pick_interactive() {
   done
 }
 
-pick_target() {
-  # Writes chosen target into TARGET.
-  PS3="Write to (number): "
-  select choice in "claude  (.mcp.json)" "cursor  (.cursor/mcp.json)" "both" "Quit"; do
-    case "$choice" in
-      claude*) TARGET="claude"; return 0 ;;
-      cursor*) TARGET="cursor"; return 0 ;;
-      both) TARGET="both"; return 0 ;;
-      Quit|"")
-        echo "Aborted." >&2
-        exit 0
-        ;;
-      *) echo "Invalid choice." >&2 ;;
-    esac
-  done
-}
-
 SERVER_ID=""
 if [[ ${#POSITIONAL[@]} -gt 0 ]]; then
   SERVER_ID="${POSITIONAL[0]}"
@@ -149,11 +139,7 @@ else
 fi
 
 if [[ -z "$TARGET" ]]; then
-  if [[ -t 0 ]]; then
-    pick_target
-  else
-    TARGET="claude"
-  fi
+  TARGET="claude"
 fi
 
 write_mcp_file() {
@@ -170,13 +156,35 @@ write_mcp_file() {
   mv "$tmp" "$out"
 }
 
+remove_mcp_file() {
+  local out="$1"
+  local tmp="${out}.tmp.$$"
+  if [[ ! -f "$out" ]]; then
+    echo "Nothing to remove: $out does not exist"
+    return 0
+  fi
+  echo "Removing '$SERVER_ID' from $out"
+  node "$EMIT" --remove --merge "$out" "$SERVER_ID" >"$tmp"
+  mv "$tmp" "$out"
+}
+
+if [[ -n "$REMOVE" ]]; then
+  ACTION="remove_mcp_file"
+  VERB="Removed"
+  PREP="from"
+else
+  ACTION="write_mcp_file"
+  VERB="Wrote"
+  PREP="to"
+fi
+
 case "$TARGET" in
-  cursor) write_mcp_file "$CURSOR_OUT" ;;
-  claude) write_mcp_file "$CLAUDE_OUT" ;;
+  cursor) "$ACTION" "$CURSOR_OUT" ;;
+  claude) "$ACTION" "$CLAUDE_OUT" ;;
   both)
-    write_mcp_file "$CURSOR_OUT"
-    write_mcp_file "$CLAUDE_OUT"
+    "$ACTION" "$CURSOR_OUT"
+    "$ACTION" "$CLAUDE_OUT"
     ;;
 esac
 
-echo "Wrote MCP server '$SERVER_ID' to: $TARGET. Reload MCP in Cursor / restart Claude Code if needed."
+echo "$VERB MCP server '$SERVER_ID' $PREP: $TARGET. Reload MCP in Cursor / restart Claude Code if needed."

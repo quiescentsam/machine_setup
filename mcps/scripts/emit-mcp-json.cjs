@@ -7,9 +7,11 @@
  *   node mcps/scripts/emit-mcp-json.cjs chrome-devtools
  *   node mcps/scripts/emit-mcp-json.cjs chrome-devtools other-server
  *   node mcps/scripts/emit-mcp-json.cjs --merge /path/to/.cursor/mcp.json chrome-devtools
+ *   node mcps/scripts/emit-mcp-json.cjs --remove --merge /path/to/.mcp.json chrome-devtools
  *
  * Run from the skills repo root (or any cwd; paths are relative to this script).
  * --merge: if the file exists, existing mcpServers are kept; listed servers overwrite/add keys.
+ * --remove: emit the merge target's mcpServers with the listed servers removed (needs --merge).
  */
 
 const fs = require("fs");
@@ -94,8 +96,28 @@ function loadServer(serverId) {
   return { key, config: expanded };
 }
 
+/**
+ * Resolve a server id to the key it uses in mcpServers, for removal.
+ * Falls back to the literal id if no definition file exists (so you can still
+ * remove a server whose fragment was deleted), and never substitutes env vars.
+ */
+function resolveServerKey(serverId) {
+  const base = serverId.endsWith(".json")
+    ? path.basename(serverId, ".json")
+    : serverId;
+  const fp = path.join(serversDir, `${base}.json`);
+  if (!fs.existsSync(fp)) return base;
+  try {
+    const raw = JSON.parse(fs.readFileSync(fp, "utf8"));
+    return raw._serverKey ?? base;
+  } catch {
+    return base;
+  }
+}
+
 function parseArgv(argv) {
   let mergePath = null;
+  let remove = false;
   const ids = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -107,9 +129,13 @@ function parseArgv(argv) {
       mergePath = path.resolve(mergePath);
       continue;
     }
+    if (a === "--remove" || a === "-r") {
+      remove = true;
+      continue;
+    }
     ids.push(a);
   }
-  return { mergePath, ids };
+  return { mergePath, ids, remove };
 }
 
 const argv = process.argv.slice(2);
@@ -122,6 +148,7 @@ if (argv.includes("--list") || argv.includes("-l")) {
 if (argv.length === 0 || argv.includes("-h") || argv.includes("--help")) {
   console.error(`Usage: node emit-mcp-json.cjs <server-id> [server-id ...]
        node emit-mcp-json.cjs --merge <path/to/.cursor/mcp.json> <server-id> [...]
+       node emit-mcp-json.cjs --remove --merge <path/to/.mcp.json> <server-id> [...]
        node emit-mcp-json.cjs --list
 
 Emits {"mcpServers":{...}} for a project file (.cursor/mcp.json or .mcp.json)
@@ -132,8 +159,9 @@ Loads optional ${mcpsEnvPath} for \${VAR} substitution in server JSON strings.`)
 
 let mergePath;
 let serverIds;
+let remove;
 try {
-  ({ mergePath, ids: serverIds } = parseArgv(argv));
+  ({ mergePath, ids: serverIds, remove } = parseArgv(argv));
 } catch (e) {
   console.error(e.message || String(e));
   process.exit(1);
@@ -142,6 +170,40 @@ try {
 if (serverIds.length === 0) {
   console.error("Provide at least one <server-id> (see --list).");
   process.exit(1);
+}
+
+function readMergeTarget(p) {
+  if (!fs.existsSync(p)) return {};
+  let doc;
+  try {
+    doc = JSON.parse(fs.readFileSync(p, "utf8"));
+  } catch (e) {
+    console.error(`Invalid JSON in merge target: ${p}`);
+    process.exit(1);
+  }
+  if (!doc || typeof doc !== "object" || !doc.mcpServers || typeof doc.mcpServers !== "object") {
+    console.error(`Merge target must be an object with an mcpServers object: ${p}`);
+    process.exit(1);
+  }
+  return { ...doc.mcpServers };
+}
+
+if (remove) {
+  if (!mergePath) {
+    console.error("--remove requires --merge <path>.");
+    process.exit(1);
+  }
+  const servers = readMergeTarget(mergePath);
+  for (const id of serverIds) {
+    const key = resolveServerKey(id);
+    if (!(key in servers)) {
+      console.error(`note: "${key}" not present in ${mergePath}; skipping.`);
+      continue;
+    }
+    delete servers[key];
+  }
+  process.stdout.write(JSON.stringify({ mcpServers: servers }, null, 2) + "\n");
+  process.exit(0);
 }
 
 loadMcpsDotEnv();
@@ -163,22 +225,7 @@ try {
 
 let baseServers = {};
 if (mergePath) {
-  if (fs.existsSync(mergePath)) {
-    let doc;
-    try {
-      doc = JSON.parse(fs.readFileSync(mergePath, "utf8"));
-    } catch (e) {
-      console.error(`Invalid JSON in merge target: ${mergePath}`);
-      process.exit(1);
-    }
-    if (!doc || typeof doc !== "object" || !doc.mcpServers || typeof doc.mcpServers !== "object") {
-      console.error(
-        `Merge target must be an object with an mcpServers object: ${mergePath}`
-      );
-      process.exit(1);
-    }
-    baseServers = { ...doc.mcpServers };
-  }
+  baseServers = readMergeTarget(mergePath);
 }
 
 const mcpServers = { ...baseServers, ...incoming };
