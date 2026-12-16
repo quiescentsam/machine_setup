@@ -14,3 +14,15 @@ bash "${ROOT}/android/install-android-studio.sh"
 echo ""
 echo "=== Redis Insight ==="
 bash "${ROOT}/apps/install-redis-insight.sh"
+
+echo ""
+echo "=== T3 Code ==="
+bash "${ROOT}/apps/install-t3-code.sh"
+
+echo ""
+echo "=== Rust (rustup + cargo) ==="
+bash "${ROOT}/dev_tools/install-rust.sh"
+
+echo ""
+echo "=== Bun ==="
+bash "${ROOT}/dev_tools/install-bun.sh"

@@ -10,6 +10,9 @@ its own script; `setup.sh` runs them all in order.
 | [setup.sh](setup.sh) | Runs every step below, in order |
 | [android/install-android-studio.sh](android/install-android-studio.sh) | Installs Android Studio (Android SDK + adb) |
 | [apps/install-redis-insight.sh](apps/install-redis-insight.sh) | Installs Redis Insight (Redis GUI) |
+| [apps/install-t3-code.sh](apps/install-t3-code.sh) | Installs T3 Code (GUI for AI code agents) |
+| [dev_tools/install-rust.sh](dev_tools/install-rust.sh) | Installs/updates the Rust toolchain (rustup + cargo + rustc) |
+| [dev_tools/install-bun.sh](dev_tools/install-bun.sh) | Installs Bun (JS/TS runtime + package manager) |
 
 ## Usage
 
@@ -20,6 +23,9 @@ bash laptop_setup/setup.sh
 # One step
 bash laptop_setup/android/install-android-studio.sh
 bash laptop_setup/apps/install-redis-insight.sh
+bash laptop_setup/apps/install-t3-code.sh
+bash laptop_setup/dev_tools/install-rust.sh
+bash laptop_setup/dev_tools/install-bun.sh
 ```
 
 All scripts are idempotent, so they can be re-run safely. They target macOS
