@@ -6,6 +6,7 @@ Upstream projects, kept as git submodules pinned to a commit.
 |------|-----------|-----------|
 | A2A Inspector | [`a2a-inspector/`](a2a-inspector/) | http://127.0.0.1:5001 |
 | MCP Inspector | [`mcp-inspector/`](mcp-inspector/) | http://127.0.0.1:6274 |
+| Handy | [`handy/`](handy/) | native app, no local URL |
 
 ## Run
 
@@ -27,6 +28,33 @@ npm run dev
 
 Stop: press `Ctrl+C` in the same terminal.
 
+### Handy
+
+Offline speech-to-text: press a shortcut, speak, and the transcription is pasted into the active text field. A native Rust/Tauri desktop app, not a server — there is no local port to open.
+
+```bash
+cd tools/handy
+bun tauri dev
+```
+
+Stop: press `Ctrl+C` in the same terminal, or quit from the tray icon.
+
+First-time setup (run once, or after pulling upstream changes):
+
+```bash
+cd tools/handy
+bun install
+```
+
+Release build instead of dev mode:
+
+```bash
+cd tools/handy
+bun run tauri build
+```
+
+Prerequisites: Rust (rustup.rs), Bun, CMake, and the platform Tauri dependencies (Xcode CLT on macOS; VS C++ build tools + Vulkan SDK on Windows; see `tools/handy/BUILD.md` for the Linux package list). macOS needs Microphone and Accessibility permissions granted to the app.
+
 ## Install and update
 
 Run these from the skills repo root.
@@ -34,7 +62,7 @@ Run these from the skills repo root.
 ### First-time setup
 
 ```bash
-git submodule update --init tools/a2a-inspector tools/mcp-inspector   # or: git clone --recurse-submodules <repo>
+git submodule update --init tools/a2a-inspector tools/mcp-inspector tools/handy   # or: git clone --recurse-submodules <repo>
 
 cd tools/a2a-inspector
 UV_NATIVE_TLS=1 uv sync
@@ -42,6 +70,9 @@ cd frontend && npm install && cd ../..
 
 cd tools/mcp-inspector
 npm install
+
+cd tools/handy
+bun install
 ```
 
 `UV_NATIVE_TLS=1` is only needed if PyPI certificate checks fail on your network.
@@ -49,12 +80,13 @@ npm install
 ### Update to latest upstream
 
 ```bash
-git submodule update --remote tools/a2a-inspector tools/mcp-inspector
+git submodule update --remote tools/a2a-inspector tools/mcp-inspector tools/handy
 
 cd tools/a2a-inspector && UV_NATIVE_TLS=1 uv sync && cd frontend && npm install && cd ../../..
 cd tools/mcp-inspector && npm install && cd ../..
+cd tools/handy && bun install && cd ..
 
-git add .gitmodules tools/a2a-inspector tools/mcp-inspector   # commit to record the new pin
+git add .gitmodules tools/a2a-inspector tools/mcp-inspector tools/handy   # commit to record the new pin
 ```
 
 Do not commit feature work inside `tools/`. Those directories are upstream projects.
@@ -119,3 +151,14 @@ Real-time observability for AI coding agents. It shows a live board of what the 
 - Run in a repo: `cd your-repo`, then `npx agenttrail`. The browser opens the live board.
 - One-time setup: `npx agenttrail init`. It adds conventions to `CLAUDE.md` and `AGENTS.md`, creates `PLAN.md`, and installs local Claude Code hooks. Review these changes before you commit them.
 - Source: not confirmed. The listing is https://osrepos.com/repo/sodiumsun-agenttrail. Several unrelated projects use the name, so confirm the repo before you install.
+
+#### k6
+
+Load testing tool from Grafana. Load test scripts are written in JavaScript and run from the CLI against HTTP, WebSocket, and gRPC endpoints; results can be piped to Grafana/Prometheus for dashboards.
+
+- Install with Homebrew: `brew install k6`
+- Install with Docker: `docker pull grafana/k6`, then run a script with `docker run --rm -i grafana/k6 run - <script.js`
+- Linux (Debian/Ubuntu via apt): `sudo gpg -k && sudo gpg --no-default-keyring --keyring /usr/share/keyrings/k6-archive-keyring.gpg --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys C5AD17C747E3415A3642D57D77C6C491D6AC1D69 && echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" | sudo tee /etc/apt/sources.list.d/k6.list && sudo apt-get update && sudo apt-get install k6`
+- Verify: `k6 version`
+- Run a test: `k6 run script.js`
+- Source: https://github.com/grafana/k6, docs: https://grafana.com/docs/k6/latest/

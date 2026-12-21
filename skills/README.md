@@ -57,3 +57,30 @@ A plugin is a package. It can contain skills, slash commands, subagents, hooks, 
 | UX | unslop, hallmark | [README](plugins/ux/README.md) |
 | Dev | karpathy-guidelines | [README](plugins/dev/README.md) |
 | Security | None yet | [README](plugins/security/README.md) |
+| Hooks | None yet | [README](plugins/hooks/README.md) |
+
+### Add a plugin
+
+1. Pick a category folder under `plugins/`. If none fits, create `plugins/<category>/README.md` with the same status headings as the others, and add a row for it to the table above.
+2. In that category README, add a `### <plugin-name>` section under **Yet to try**. Include a one-line description, the install command, and the source URL.
+3. Add the plugin name to the category's row in the table above.
+4. To install it in Claude Code, run the marketplace and install commands from the plugin's section:
+
+   ```text
+   /plugin marketplace add <owner>/<repo>
+   /plugin install <plugin-name>@<marketplace-name>
+   ```
+
+   Then move its section under **Trying (installed)**.
+
+### Remove a plugin
+
+1. Uninstall it from Claude Code:
+
+   ```text
+   /plugin uninstall <plugin-name>@<marketplace-name>
+   ```
+
+   To disable it without uninstalling it, use `/plugin disable <plugin-name>@<marketplace-name>`. If nothing else uses the marketplace, remove that too with `/plugin marketplace remove <marketplace-name>`.
+2. If the plugin is installed in Codex too, remove its `[plugins."<plugin-name>@<marketplace-name>"]` entry from `~/.codex/config.toml`.
+3. In the category README, move its section under **Rejected** with a one-line reason. To drop it from the catalog entirely, delete the section instead and remove the name from the table above.
