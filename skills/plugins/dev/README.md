@@ -14,7 +14,13 @@ None yet.
 
 ## Loved it
 
-None yet.
+### superpowers
+
+Adds a skill library for structured development. Covers brainstorming, planning, test-driven development, debugging, and code review.
+
+- Install in Claude Code: `/plugin install superpowers@claude-plugins-official`
+- Install from the terminal: `claude plugin install superpowers@claude-plugins-official`
+- Source: https://github.com/obra/superpowers
 
 ## Yet to try
 

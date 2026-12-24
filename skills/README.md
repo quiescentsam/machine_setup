@@ -15,11 +15,7 @@ Run this command from the repo root. Replace `<project>` with the path to your p
 bash skills/setup.sh -C <project> general
 ```
 
-To install more than one skill, add more names:
-
-```bash
-bash skills/setup.sh -C <project> general ui
-```
+To install more than one skill, add more names after it.
 
 Reload the Cursor window after you install a skill.
 
@@ -36,7 +32,6 @@ Other options:
 | Skill | What it adds |
 |-------|--------------|
 | `general` | Default rules for senior engineers. Covers principles, output style, code and README rules, and Mermaid diagrams for agent flows. |
-| `ui` | Rules for Next.js and HC2-UI. Covers execution and communication, site header links, the Reports proxy, downloads, and AG Grid. |
 
 ### Add a skill
 
@@ -53,9 +48,9 @@ A plugin is a package. It can contain skills, slash commands, subagents, hooks, 
 | Category | Plugins | Docs |
 |----------|---------|------|
 | Productivity | caveman, i-have-adhd | [README](plugins/productivity/README.md) |
-| Product development | superpowers, elephant-goldfish-model, claude-code-setup, ponytail | [README](plugins/product_development/README.md) |
-| UX | unslop, hallmark | [README](plugins/ux/README.md) |
-| Dev | karpathy-guidelines | [README](plugins/dev/README.md) |
+| Product development | elephant-goldfish-model, claude-code-setup, ponytail | [README](plugins/product_development/README.md) |
+| UX | unslop, UI UX Pro Max, hallmark, thinking-orbs, Frontend Design, Taste, Impeccable, GSAP skills, Emil Kowalski's skills, Three.js skills, ThreeUI, Meng To's Skills | [README](plugins/ux/README.md) |
+| Dev | superpowers, karpathy-guidelines | [README](plugins/dev/README.md) |
 | Security | None yet | [README](plugins/security/README.md) |
 | Hooks | None yet | [README](plugins/hooks/README.md) |
 

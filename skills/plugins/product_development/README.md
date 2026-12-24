@@ -18,14 +18,6 @@ None yet.
 
 ## Yet to try
 
-### superpowers
-
-Adds a skill library for structured development. Covers brainstorming, planning, test-driven development, debugging, and code review.
-
-- Install in Claude Code: `/plugin install superpowers@claude-plugins-official`
-- Install from the terminal: `claude plugin install superpowers@claude-plugins-official`
-- Source: https://github.com/obra/superpowers
-
 ### elephant-goldfish-model
 
 Adds a Google plugin for designing and reviewing software with agents. One long session writes the design document. Then new sub-agents review it. The reviewers do not see the earlier conversation.
