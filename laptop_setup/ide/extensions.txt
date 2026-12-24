@@ -1,0 +1,82 @@
+# VS Code extensions to install on a new laptop.
+# One extension ID per line, with a comment above it describing what it does.
+# Regenerate the ID list with: code --list-extensions | sort
+
+# Claude Code: AI coding agent integration inside VS Code.
+anthropic.claude-code
+# Databricks: develop notebooks, jobs, and clusters for Databricks from VS Code.
+databricks.databricks
+# SQLTools driver for connecting to Databricks SQL warehouses.
+databricks.sqltools-databricks-driver
+# GitLens: supercharges the built-in Git support (blame, history, comparisons).
+eamodio.gitlens
+# Prettier: opinionated code formatter.
+esbenp.prettier-vscode
+# Rainbow CSV: colors CSV/TSV columns and supports SQL-like queries over them.
+mechatroner.rainbow-csv
+# Git Graph: visualizes the Git commit graph and branches.
+mhutchie.git-graph
+# Manage Docker containers and images from VS Code.
+ms-azuretools.vscode-containers
+# Build, manage, and deploy containerized applications with Docker.
+ms-azuretools.vscode-docker
+# Debugger support for Python (used by the Python extension).
+ms-python.debugpy
+# Core Python language support: IntelliSense, linting, debugging.
+ms-python.python
+# Pylance: fast, feature-rich language server for Python.
+ms-python.vscode-pylance
+# Manage Python environments and virtual environments.
+ms-python.vscode-python-envs
+# Jupyter notebook support in VS Code.
+ms-toolsai.jupyter
+# Jupyter keyboard shortcuts matching classic Jupyter.
+ms-toolsai.jupyter-keymap
+# Renderers for rich Jupyter outputs (Plotly, Vega, etc.).
+ms-toolsai.jupyter-renderers
+# Manage cell tags in Jupyter notebooks.
+ms-toolsai.vscode-jupyter-cell-tags
+# Configure Jupyter notebook slideshow metadata.
+ms-toolsai.vscode-jupyter-slideshow
+# Dev Containers: develop inside a Docker container.
+ms-vscode-remote.remote-containers
+# Remote - SSH: open folders/workspaces on a remote machine over SSH.
+ms-vscode-remote.remote-ssh
+# Editing support for SSH config files (companion to Remote - SSH).
+ms-vscode-remote.remote-ssh-edit
+# Makefile Tools: IntelliSense and build/debug targets for Makefiles.
+ms-vscode.makefile-tools
+# PowerShell language support and debugging.
+ms-vscode.powershell
+# Remote Explorer: UI for browsing remote targets (required by the remote extensions).
+ms-vscode.remote-explorer
+# Microsoft's internal/experimental extension for Copilot Chat customizations and evaluations.
+ms-vscode.vscode-chat-customizations-evaluations
+# SQLTools: database management and query tool with pluggable drivers.
+mtxr.sqltools
+# Language Support for Java(TM) by Red Hat.
+redhat.java
+# YAML language support with schema validation.
+redhat.vscode-yaml
+# vexp: local codebase indexing/navigation tool integration.
+vexp.vexp-vscode
+# IntelliCode API usage examples: shows example code for common APIs.
+visualstudioexptteam.intellicode-api-usage-examples
+# IntelliCode: AI-assisted IntelliSense suggestions.
+visualstudioexptteam.vscodeintellicode
+# Assists migrating Java applications to Azure.
+vscjava.migrate-java-to-azure
+# Gradle for Java: manage Gradle projects and tasks.
+vscjava.vscode-gradle
+# Debugger support for Java.
+vscjava.vscode-java-debug
+# Manage Java project dependencies and the Java Projects explorer view.
+vscjava.vscode-java-dependency
+# Extension Pack for Java: bundles the core Java extensions together.
+vscjava.vscode-java-pack
+# Run and debug Java tests.
+vscjava.vscode-java-test
+# Assists upgrading Java projects to newer language/framework versions.
+vscjava.vscode-java-upgrade
+# Maven project support for Java.
+vscjava.vscode-maven
