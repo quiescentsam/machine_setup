@@ -28,6 +28,10 @@ echo "=== VS Code extensions ==="
 bash "${ROOT}/ide/install-vscode-extensions.sh"
 
 echo ""
+echo "=== VS Code settings ==="
+bash "${ROOT}/ide/install-vscode-settings.sh"
+
+echo ""
 echo "=== Rust (rustup + cargo) ==="
 bash "${ROOT}/dev_tools/install-rust.sh"
 

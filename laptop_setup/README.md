@@ -3,6 +3,12 @@
 Install scripts for setting up a new macOS laptop. Each area is a subfolder with
 its own script; `setup.sh` runs them all in order.
 
+## Shortcuts
+
+| Shortcut | Action |
+|----------|--------|
+| `Cmd+Shift+P` then "Developer: Reload Window" | Reload the VS Code/Cursor window — needed after installing extensions or changing `PATH`/env vars so the editor picks them up |
+
 ## Layout
 
 | Path | Purpose |
@@ -13,6 +19,7 @@ its own script; `setup.sh` runs them all in order.
 | [apps/install-t3-code.sh](apps/install-t3-code.sh) | Installs T3 Code (GUI for AI code agents) |
 | [ide/install-vscode.sh](ide/install-vscode.sh) | Installs/updates Visual Studio Code |
 | [ide/install-vscode-extensions.sh](ide/install-vscode-extensions.sh) | Installs/updates the VS Code extensions in [ide/extensions.txt](ide/extensions.txt) |
+| [ide/install-vscode-settings.sh](ide/install-vscode-settings.sh) | Merges the settings in [ide/settings.json](ide/settings.json) into VS Code's user settings.json |
 | [dev_tools/install-rust.sh](dev_tools/install-rust.sh) | Installs/updates the Rust toolchain (rustup + cargo + rustc) |
 | [dev_tools/install-bun.sh](dev_tools/install-bun.sh) | Installs Bun (JS/TS runtime + package manager) |
 
@@ -28,6 +35,7 @@ bash laptop_setup/apps/install-redis-insight.sh
 bash laptop_setup/apps/install-t3-code.sh
 bash laptop_setup/ide/install-vscode.sh
 bash laptop_setup/ide/install-vscode-extensions.sh
+bash laptop_setup/ide/install-vscode-settings.sh
 bash laptop_setup/dev_tools/install-rust.sh
 bash laptop_setup/dev_tools/install-bun.sh
 ```
