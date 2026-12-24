@@ -18,51 +18,7 @@ None yet.
 
 ## Yet to try
 
-### elephant-goldfish-model
-
-Adds a Google plugin for designing and reviewing software with agents. One long session writes the design document. Then new sub-agents review it. The reviewers do not see the earlier conversation.
-
-- Install: `claude plugin marketplace add google/elephant-goldfish-model`, then `claude plugin install egm@egm`
-- Source: https://github.com/google/elephant-goldfish-model
-
-### claude-code-setup
-
-Analyzes a codebase. Then it recommends Claude Code automation for that codebase. Examples are hooks, skills, MCP servers, and subagents. Anthropic made this plugin.
-
-- Install in Claude Code: `/plugin install claude-code-setup@claude-plugins-official`
-- Install from the terminal: `claude plugin install claude-code-setup@claude-plugins-official`
-
-### ponytail
-
-Adds a minimalism style for AI-written code. It keeps changes small. It uses hooks that run on every session, so Node must be on your PATH.
-
-- Install in Claude Code: `/plugin marketplace add DietrichGebert/ponytail`, then `/plugin install ponytail@ponytail`
-- Source: https://github.com/DietrichGebert/ponytail
-
-### agent-skills
-
-A collection of skills for building software with agents. Install the skills you need. Run the list step first, so you see what the repo offers.
-
-- List skills: `npx skills add vercel-labs/agent-skills --list`
-- Install: `npx skills add vercel-labs/agent-skills --skill <name> -a claude-code`
-- Source: https://github.com/vercel-labs/agent-skills. Search results did not confirm this repo's contents or license. Check the README before you install.
-
-### archify
-
-Creates architecture diagrams from a description of your system. Use it to plan and explain a design.
-
-- Install for Claude Code, global: `npx skills add tt-a1i/archify -g`
-- Install with an explicit, non-interactive form: `npx -y skills add tt-a1i/archify --skill archify --agent claude-code --global --copy --yes`
-- Manual: copy the skill into `~/.claude/skills/` or `.claude/skills/`.
-- Source: https://github.com/tt-a1i/archify. Reported MIT license. Star counts vary by site. One listing named "Archify" is a different, security-related skill. Use the tt-a1i repo.
-
-### brag
-
-A Claude Code skill. It runs as `/brag` and records your work accomplishments. The most direct match found is `latent-spaces/brag`. Other repos also use the name.
-
-- Install: `git clone https://github.com/latent-spaces/brag` into your Claude Code skills folder. Restart Claude Code after you copy it.
-- Other matches: `NousResearch` (in the `hermes-agent` repo, under `optional-skills/creative/brag`), and `mohitagw15856/pm-claude-skills` (`--skill brag-doc`).
-- Source: https://github.com/latent-spaces/brag. Search results did not confirm this repo's README. Check it before you install.
+None yet.
 
 ## What to Build
 

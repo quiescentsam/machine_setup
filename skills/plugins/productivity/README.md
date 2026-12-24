@@ -51,3 +51,20 @@ A Claude Code plugin. It registers startup hooks for Claude Code. It is a hook b
 - Install: `/plugin marketplace add headroomlabs-ai/headroom`, then `/plugin install headroom@headroom-marketplace`
 - Alternative listing: `/plugin marketplace add chopratejas/headroom`, then the same install step
 - Source: https://github.com/headroomlabs-ai/headroom. Listings disagree on the owner. Check the README before you install.
+
+### archify
+
+Creates architecture diagrams from a description of your system. Use it to plan and explain a design.
+
+- Install for Claude Code, global: `npx skills add tt-a1i/archify -g`
+- Install with an explicit, non-interactive form: `npx -y skills add tt-a1i/archify --skill archify --agent claude-code --global --copy --yes`
+- Manual: copy the skill into `~/.claude/skills/` or `.claude/skills/`.
+- Source: https://github.com/tt-a1i/archify. Reported MIT license. Star counts vary by site. One listing named "Archify" is a different, security-related skill. Use the tt-a1i repo.
+
+### brag
+
+A Claude Code skill. It runs as `/brag` and records your work accomplishments. The most direct match found is `latent-spaces/brag`. Other repos also use the name.
+
+- Install: `git clone https://github.com/latent-spaces/brag` into your Claude Code skills folder. Restart Claude Code after you copy it.
+- Other matches: `NousResearch` (in the `hermes-agent` repo, under `optional-skills/creative/brag`), and `mohitagw15856/pm-claude-skills` (`--skill brag-doc`).
+- Source: https://github.com/latent-spaces/brag. Search results did not confirm this repo's README. Check it before you install.

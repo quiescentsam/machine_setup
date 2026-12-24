@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugin map</title>
+<style>
+:root { color-scheme: light dark; --bg:#fbfcfb; --ink:#1c2521; --dim:#5c6963; --line:#d8dfdb; --link:#176347; --hit:#e2efe8; }
+@media (prefers-color-scheme: dark) { :root { --bg:#151a18; --ink:#e3e9e6; --dim:#9aa8a1; --line:#303a35; --link:#7ecba8; --hit:#22362d; } }
+* { box-sizing:border-box; }
+body { margin:0 auto; max-width:1120px; padding:40px 24px 80px; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,sans-serif; }
+h1 { margin:0 0 4px; font-size:28px; }
+h2 { margin:40px 0 8px; font-size:18px; }
+h2 a { margin-left:8px; font-size:13px; font-weight:400; }
+p { margin:0; color:var(--dim); }
+a { color:var(--link); text-underline-offset:3px; }
+ul { list-style:none; margin:0; padding:0; }
+.none { color:var(--dim); }
+.map { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:24px; margin-top:24px; padding:24px 0; border-block:1px solid var(--line); }
+.map .cat { font-weight:600; color:var(--ink); }
+.map ul { margin-top:8px; padding-left:12px; border-left:1px solid var(--line); }
+.map ul li { padding:2px 0; }
+.map ul a { text-decoration:none; }
+.map ul a:hover { text-decoration:underline; }
+.rows li { display:grid; grid-template-columns:200px 1fr 84px 56px; gap:16px; padding:8px; border-top:1px solid var(--line); scroll-margin-top:40vh; }
+.rows li:target { background:var(--hit); }
+.rows i { font-style:normal; color:var(--dim); }
+.rows .trying, .rows .loved { color:var(--ink); font-weight:600; }
+@media (max-width:760px) { .rows li { grid-template-columns:1fr auto; gap:0 16px; } .rows span { grid-column:1/-1; grid-row:2; } .rows li > a { grid-row:3; } }
+</style>
+</head>
+<body>
+<h1>Plugin map</h1>
+<p>Pick a plugin to jump to its line. Install steps are in each category README.</p>
+<nav aria-label="All plugins">
+  <ul class="map">
+    <li><a class="cat" href="#productivity">Productivity</a>
+      <ul>
+        <li><a href="#caveman">caveman</a></li>
+        <li><a href="#i-have-adhd">i-have-adhd</a></li>
+        <li><a href="#graphify">graphify</a></li>
+        <li><a href="#headroom">headroom</a></li>
+        <li><a href="#archify">archify</a></li>
+        <li><a href="#brag">brag</a></li>
+      </ul>
+    </li>
+    <li><a class="cat" href="#product_development">Product development</a>
+      <ul>
+        <li class="none">None yet</li>
+      </ul>
+    </li>
+    <li><a class="cat" href="#ux">UX</a>
+      <ul>
+        <li><a href="#unslop">unslop</a></li>
+        <li><a href="#ui-ux-pro-max">UI UX Pro Max</a></li>
+        <li><a href="#frontend-design">Frontend Design</a></li>
+        <li><a href="#taste">Taste</a></li>
+        <li><a href="#impeccable">Impeccable</a></li>
+        <li><a href="#gsap-skills">GSAP skills</a></li>
+        <li><a href="#emil-kowalskis-skills">Emil Kowalski&#x27;s skills</a></li>
+        <li><a href="#three-js-skills">Three.js skills</a></li>
+        <li><a href="#threeui">ThreeUI</a></li>
+        <li><a href="#meng-tos-skills">Meng To&#x27;s Skills</a></li>
+        <li><a href="#hallmark">hallmark</a></li>
+        <li><a href="#thinking-orbs">thinking-orbs</a></li>
+      </ul>
+    </li>
+    <li><a class="cat" href="#dev">Dev</a>
+      <ul>
+        <li><a href="#superpowers">superpowers</a></li>
+        <li><a href="#karpathy-guidelines">karpathy-guidelines</a></li>
+        <li><a href="#elephant-goldfish-model">elephant-goldfish-model</a></li>
+        <li><a href="#claude-code-setup">claude-code-setup</a></li>
+        <li><a href="#ponytail">ponytail</a></li>
+        <li><a href="#agent-skills">agent-skills</a></li>
+      </ul>
+    </li>
+    <li><a class="cat" href="#security">Security</a>
+      <ul>
+        <li><a href="#security-audit-skill">security-audit-skill</a></li>
+      </ul>
+    </li>
+    <li><a class="cat" href="#hooks">Hooks</a>
+      <ul>
+        <li class="none">None yet</li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+<main>
+  <section id="productivity">
+    <h2>Productivity <a href="productivity/README.md">README</a></h2>
+    <ul class="rows">
+      <li id="caveman"><b>caveman</b><span>Terse output style that cuts filler words from replies</span><i class="yet">Yet to try</i><a href="https://github.com/JuliusBrussee/caveman">Source</a></li>
+      <li id="i-have-adhd"><b>i-have-adhd</b><span>Answer-first, numbered-step output style for readers with ADHD</span><i class="yet">Yet to try</i><a href="https://github.com/ayghri/i-have-adhd">Source</a></li>
+      <li id="graphify"><b>graphify</b><span>Builds a knowledge graph of a project for Claude to read first</span><i class="yet">Yet to try</i><a href="https://github.com/safishamsi/graphify">Source</a></li>
+      <li id="headroom"><b>headroom</b><span>Hook bundle that registers startup hooks for Claude Code</span><i class="yet">Yet to try</i><a href="https://github.com/headroomlabs-ai/headroom">Source</a></li>
+      <li id="archify"><b>archify</b><span>Draws architecture diagrams from a description of your system</span><i class="yet">Yet to try</i><a href="https://github.com/tt-a1i/archify">Source</a></li>
+      <li id="brag"><b>brag</b><span>Records your work accomplishments with /brag</span><i class="yet">Yet to try</i><a href="https://github.com/latent-spaces/brag">Source</a></li>
+    </ul>
+  </section>
+
+  <section id="product_development">
+    <h2>Product development <a href="product_development/README.md">README</a></h2>
+    <p class="none">None yet.</p>
+  </section>
+
+  <section id="ux">
+    <h2>UX <a href="ux/README.md">README</a></h2>
+    <ul class="rows">
+      <li id="unslop"><b>unslop</b><span>Turns AI-looking interfaces into designed ones</span><i class="trying">Trying</i><a href="https://github.com/heydamir/unslop">Source</a></li>
+      <li id="ui-ux-pro-max"><b>UI UX Pro Max</b><span>Catalog of styles, color palettes and font pairings</span><i class="trying">Trying</i><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">Source</a></li>
+      <li id="frontend-design"><b>Frontend Design</b><span>Makes Claude write a short design plan before any code</span><i class="yet">Yet to try</i><a href="https://github.com/anthropics/skills">Source</a></li>
+      <li id="taste"><b>Taste</b><span>Pushes real photos and restrained motion while code is written</span><i class="yet">Yet to try</i><a href="https://github.com/Leonxlnx/taste-skill">Source</a></li>
+      <li id="impeccable"><b>Impeccable</b><span>Reviews a finished page and fixes patterns that read as AI-made</span><i class="yet">Yet to try</i><a href="https://github.com/pbakaus/impeccable">Source</a></li>
+      <li id="gsap-skills"><b>GSAP skills</b><span>Teaches the current GSAP API for scroll and timeline animation</span><i class="yet">Yet to try</i><a href="https://github.com/greensock/gsap-skills">Source</a></li>
+      <li id="emil-kowalskis-skills"><b>Emil Kowalski&#x27;s skills</b><span>Small interaction polish, including when not to animate</span><i class="yet">Yet to try</i><a href="https://github.com/emilkowalski/skills">Source</a></li>
+      <li id="three-js-skills"><b>Three.js skills</b><span>Keeps Claude on the current Three.js API for 3D on a page</span><i class="yet">Yet to try</i><a href="https://github.com/cloudai-x/threejs-skills">Source</a></li>
+      <li id="threeui"><b>ThreeUI</b><span>Catalog of ready-made 3D sections, backgrounds and pages</span><i class="yet">Yet to try</i><a href="https://github.com/MengTo/threeui">Source</a></li>
+      <li id="meng-tos-skills"><b>Meng To&#x27;s Skills</b><span>Large collection of premium-site visual effects</span><i class="yet">Yet to try</i><a href="https://github.com/MengTo/Skills">Source</a></li>
+      <li id="hallmark"><b>hallmark</b><span>Makes a UI look designed, not AI-generated</span><i class="yet">Yet to try</i><a href="https://github.com/Nutlope/hallmark">Source</a></li>
+      <li id="thinking-orbs"><b>thinking-orbs</b><span>Animated thinking indicators for Claude Code</span><i class="yet">Yet to try</i><a href="ux/README.md">Notes</a></li>
+    </ul>
+  </section>
+
+  <section id="dev">
+    <h2>Dev <a href="dev/README.md">README</a></h2>
+    <ul class="rows">
+      <li id="superpowers"><b>superpowers</b><span>Skills for planning, TDD, debugging and code review</span><i class="loved">Loved it</i><a href="https://github.com/obra/superpowers">Source</a></li>
+      <li id="karpathy-guidelines"><b>karpathy-guidelines</b><span>Coding guidelines inspired by Andrej Karpathy</span><i class="yet">Yet to try</i><a href="https://github.com/forrestchang/andrej-karpathy-skills">Source</a></li>
+      <li id="elephant-goldfish-model"><b>elephant-goldfish-model</b><span>One session writes the design doc, fresh sub-agents review it</span><i class="yet">Yet to try</i><a href="https://github.com/google/elephant-goldfish-model">Source</a></li>
+      <li id="claude-code-setup"><b>claude-code-setup</b><span>Recommends hooks, skills and MCP servers for a codebase</span><i class="yet">Yet to try</i><a href="dev/README.md">Notes</a></li>
+      <li id="ponytail"><b>ponytail</b><span>Minimalism style that keeps code changes small</span><i class="yet">Yet to try</i><a href="https://github.com/DietrichGebert/ponytail">Source</a></li>
+      <li id="agent-skills"><b>agent-skills</b><span>Vercel Labs collection of skills for building with agents</span><i class="yet">Yet to try</i><a href="https://github.com/vercel-labs/agent-skills">Source</a></li>
+    </ul>
+  </section>
+
+  <section id="security">
+    <h2>Security <a href="security/README.md">README</a></h2>
+    <ul class="rows">
+      <li id="security-audit-skill"><b>security-audit-skill</b><span>Audits code for vulnerabilities and writes JSON reports</span><i class="yet">Yet to try</i><a href="https://github.com/cloudflare/security-audit-skill">Source</a></li>
+    </ul>
+  </section>
+
+  <section id="hooks">
+    <h2>Hooks <a href="hooks/README.md">README</a></h2>
+    <p class="none">None yet.</p>
+  </section>
+</main>
+</body>
+</html>

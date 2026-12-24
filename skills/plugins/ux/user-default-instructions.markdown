@@ -1,3 +1,9 @@
+Archived reference only. This is no longer an active skill (it has no `SKILL.md` name,
+so `skills/setup.sh` will not list or install it). Kept here for Sameer to read when
+needed. It was formerly `skills/ui/SKILL.md`.
+
+---
+
 ---
 name: user-default-instructions
 description: >-
@@ -123,4 +129,3 @@ Use this skill as the baseline for how to work, write, and communicate in this p
 ---
 
 *This file summarizes instructions from chat and workspace rules (site header partner links, Reports proxy/CORS, download-on-click, fullscreen overlay rules, SheetJS + ZIP sniff for station/PEA Excel parity, AG Grid layout, and MCP verification). Keep it updated if your preferences change.*
-
